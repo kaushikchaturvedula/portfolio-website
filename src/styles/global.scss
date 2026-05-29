@@ -1,0 +1,4 @@
+// Single global stylesheet, imported once in index.js.
+// Emits the base reset/layout primitives and all shared keyframes.
+@use 'base';
+@use 'animations';

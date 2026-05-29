@@ -1,0 +1,52 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+// Frosted-glass surface
+@mixin glassEffect($opacity: 0.06) {
+  background: rgba(255, 255, 255, $opacity);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+// Layered neon glow in any accent color
+@mixin neonGlow($glow-color: $primary-color) {
+  box-shadow:
+    0 0 20px rgba($glow-color, 0.35),
+    0 0 40px rgba($glow-color, 0.20),
+    0 0 70px rgba($glow-color, 0.10);
+}
+
+// Scroll-reveal entrance (paired with .in-view via IntersectionObserver,
+// or used standalone with a delay for always-on reveals)
+@mixin fadeInUp($delay: 0s) {
+  opacity: 0;
+  transform: translateY(28px);
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: $delay;
+}
+
+// Gradient text fill
+@mixin gradientText($from: $primary-color, $to: $success-color) {
+  background: linear-gradient(120deg, $from, $to);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+// Centered content column
+@mixin container {
+  width: 100%;
+  max-width: $content-max;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+// Respect users who prefer reduced motion
+@mixin respectMotion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

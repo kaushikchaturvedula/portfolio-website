@@ -1,0 +1,31 @@
+@use '../../styles/variables' as *;
+
+.page-loader {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.page-loader-orb {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid rgba($primary-color, 0.2);
+  border-top-color: $primary-color;
+  animation: pageLoaderSpin 0.9s linear infinite;
+  box-shadow: 0 0 24px rgba($primary-color, 0.4);
+}
+
+.page-loader-text {
+  color: $text-muted;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+@keyframes pageLoaderSpin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,178 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.hero-section {
+  position: relative;
+  z-index: $z-content;
+  min-height: calc(100vh - #{$nav-height});
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem clamp(1.25rem, 4vw, 3rem) 5rem;
+  overflow: hidden;
+}
+
+// ── Ambient aurora backdrop (purely decorative, behind the text) ──
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.28;
+  will-change: transform;
+}
+
+.aurora-1 {
+  width: 46vw;
+  height: 46vw;
+  left: 4%;
+  top: 2%;
+  background: radial-gradient(circle, $primary-color, transparent 64%);
+  animation: auroraFloat1 19s ease-in-out infinite;
+}
+
+.aurora-2 {
+  width: 42vw;
+  height: 42vw;
+  right: 2%;
+  top: 24%;
+  background: radial-gradient(circle, $violet, transparent 64%);
+  animation: auroraFloat2 23s ease-in-out infinite;
+}
+
+.aurora-3 {
+  width: 40vw;
+  height: 40vw;
+  left: 28%;
+  bottom: -8%;
+  background: radial-gradient(circle, $success-color, transparent 64%);
+  animation: auroraFloat3 27s ease-in-out infinite;
+}
+
+// faint tech grid that fades out before it reaches the text
+.hero-grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 70%);
+  opacity: 0.6;
+}
+
+@keyframes auroraFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(5%, 7%) scale(1.12); }
+}
+@keyframes auroraFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50%      { transform: translate(-6%, 4%) scale(0.95); }
+}
+@keyframes auroraFloat3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(3%, -6%) scale(1.1); }
+}
+
+@include respectMotion {
+  .aurora { animation: none; }
+}
+
+.hero-content {
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: $primary-color;
+  background: rgba($primary-color, 0.10);
+  border: 1px solid rgba($primary-color, 0.35);
+  margin-bottom: 1.75rem;
+  @include fadeInUp(0s);
+}
+
+.hero-name {
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: $text-white;
+  text-shadow: 0 0 40px rgba($primary-color, 0.3);
+  @include fadeInUp(0.1s);
+}
+
+.hero-role-line {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  margin-top: 0.75rem;
+  color: $text-light;
+  @include fadeInUp(0.2s);
+}
+
+.hero-role {
+  font-weight: 700;
+  @include gradientText($primary-color, $success-color);
+  animation: fadeIn 0.5s ease;
+}
+
+.hero-tagline {
+  margin-top: 1.5rem;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: $text-white;
+  @include fadeInUp(0.3s);
+}
+
+.hero-intro {
+  margin-top: 0.85rem;
+  max-width: 640px;
+  color: $text-muted;
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  @include fadeInUp(0.4s);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2.25rem;
+  @include fadeInUp(0.5s);
+}
+
+.hero-socials {
+  display: flex;
+  gap: 1.4rem;
+  margin-top: 2.25rem;
+  font-size: 1.5rem;
+  @include fadeInUp(0.6s);
+
+  a {
+    color: $text-muted;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $primary-color;
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 10px rgba($primary-color, 0.6));
+    }
+  }
+}

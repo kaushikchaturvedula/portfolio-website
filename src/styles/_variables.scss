@@ -1,0 +1,39 @@
+// ── Theme tokens ──────────────────────────────────────────────
+// Core palette (preserved from the original design)
+$primary-color: #38b6ff;
+$secondary-color: #0056b3;
+$accent-color: #ff6b6b;
+$success-color: #4ecdc4;
+$warning-color: #ffeaa7;
+
+// Extended AI/ML accent palette (used for per-domain theming)
+$violet: #a78bfa;
+$mint: #38ef7d;
+$amber: #fdcb6e;
+$sky: #74b9ff;
+
+$background-dark: #0d0d0d;
+$background-darker: #000000;
+$background-light: #181c20;
+
+$text-light: #f0f0f0;
+$text-muted: #9aa6b2;
+$text-white: #ffffff;
+
+$border-radius: 16px;
+$border-radius-sm: 10px;
+$transition-fast: 0.3s ease;
+$transition-smooth: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+$font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+// Layout
+$nav-height: 72px;
+$content-max: 1200px;
+
+// Z-index scale
+$z-background: 0;
+$z-floating: 40;
+$z-content: 50;
+$z-nav: 1000;
+$z-overlay: 998;

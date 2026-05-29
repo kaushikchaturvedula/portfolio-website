@@ -20,6 +20,11 @@ const DynamicBackground = () => {
 
     resizeCanvas();
 
+    // Respect reduced-motion: paint a single static frame and skip the loop.
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // Particle system with reduced count for better performance
     const particleCount = Math.min(30, Math.floor(window.innerWidth / 40));
 
@@ -105,11 +110,33 @@ const DynamicBackground = () => {
       }
     };
 
+    // Draw one static frame (used for reduced-motion and as the initial paint).
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((particle) => particle.draw());
+    };
+
+    // Pause the animation loop while the tab is hidden, resume when visible.
+    const handleVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId);
+      } else if (!prefersReduced) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    };
+
     window.addEventListener('resize', handleResize);
-    animate();
+
+    if (prefersReduced) {
+      drawStatic();
+    } else {
+      document.addEventListener('visibilitychange', handleVisibility);
+      animate();
+    }
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
       cancelAnimationFrame(animationFrameId);
       particles = [];
     };

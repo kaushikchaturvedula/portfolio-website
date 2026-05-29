@@ -1,0 +1,58 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.home-highlights {
+  text-align: center;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.highlight-card {
+  text-align: left;
+  border-radius: $border-radius;
+  padding: 1.6rem;
+  @include glassEffect(0.05);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 28%, transparent),
+      0 18px 45px rgba(0, 0, 0, 0.45);
+  }
+
+  .highlight-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    color: $text-white;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+}
+
+.highlights-cta {
+  margin-top: 2.5rem;
+}

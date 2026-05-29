@@ -1,0 +1,157 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.timeline {
+  position: relative;
+  margin-top: 2rem;
+  padding-left: 2.5rem;
+
+  // Vertical spine
+  &::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, $primary-color, rgba($primary-color, 0.1));
+  }
+
+  @media (max-width: 600px) {
+    padding-left: 1.75rem;
+  }
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.5rem;
+
+  @media (max-width: 600px) {
+    left: -1.75rem;
+  }
+}
+
+.timeline-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: $primary-color;
+  border: 3px solid $background-darker;
+  box-shadow: 0 0 0 3px rgba($primary-color, 0.3);
+}
+
+.timeline-card {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  @include glassEffect(0.05);
+  border-radius: $border-radius;
+  padding: 1.5rem;
+  transition: $transition-fast;
+
+  &:hover {
+    transform: translateX(6px);
+    border-color: rgba($primary-color, 0.4);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timeline-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+
+  h3 {
+    font-size: 1.2rem;
+    color: $text-white;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    svg { color: $primary-color; font-size: 0.95rem; }
+  }
+}
+
+.exp-type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  color: $success-color;
+  background: rgba($success-color, 0.12);
+  border: 1px solid rgba($success-color, 0.35);
+
+  &.exp-type-intern {
+    color: $warning-color;
+    background: rgba($warning-color, 0.12);
+    border-color: rgba($warning-color, 0.35);
+  }
+}
+
+.timeline-company {
+  color: $primary-color;
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-top: 0.35rem;
+}
+
+.timeline-meta {
+  color: $text-muted;
+  font-size: 0.88rem;
+  margin: 0.15rem 0 0.85rem;
+}
+
+.timeline-contributions {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: $text-light;
+    font-size: 0.96rem;
+    line-height: 1.6;
+
+    &::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: $primary-color;
+    }
+  }
+}

@@ -1,0 +1,45 @@
+@use '../../styles/variables' as *;
+
+.site-footer {
+  position: relative;
+  z-index: $z-content;
+  padding: 3rem 0 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1.4rem;
+
+  a {
+    color: $text-muted;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $primary-color;
+      transform: translateY(-3px);
+      filter: drop-shadow(0 0 10px rgba($primary-color, 0.6));
+    }
+  }
+}
+
+.footer-tagline {
+  font-style: italic;
+  color: $text-light;
+  font-size: 1.05rem;
+}
+
+.footer-copy {
+  color: $text-muted;
+  font-size: 0.88rem;
+}

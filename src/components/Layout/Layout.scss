@@ -1,0 +1,16 @@
+@use '../../styles/variables' as *;
+
+.layout {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.layout-main {
+  position: relative;
+  z-index: $z-content;
+  flex: 1;
+  padding-top: $nav-height;
+}
