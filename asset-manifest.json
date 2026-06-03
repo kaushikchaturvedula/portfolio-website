@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/portfolio-website/static/css/main.e5520578.css",
-    "main.js": "/portfolio-website/static/js/main.4050e303.js",
+    "main.js": "/portfolio-website/static/js/main.02aac576.js",
     "static/css/221.4f3e1914.chunk.css": "/portfolio-website/static/css/221.4f3e1914.chunk.css",
     "static/js/221.47bcce69.chunk.js": "/portfolio-website/static/js/221.47bcce69.chunk.js",
     "static/css/123.56b872fe.chunk.css": "/portfolio-website/static/css/123.56b872fe.chunk.css",
     "static/js/123.01dff53e.chunk.js": "/portfolio-website/static/js/123.01dff53e.chunk.js",
     "static/css/320.e2bdb8a7.chunk.css": "/portfolio-website/static/css/320.e2bdb8a7.chunk.css",
     "static/js/320.25970943.chunk.js": "/portfolio-website/static/js/320.25970943.chunk.js",
-    "static/css/514.037bdc8a.chunk.css": "/portfolio-website/static/css/514.037bdc8a.chunk.css",
-    "static/js/514.73716e8b.chunk.js": "/portfolio-website/static/js/514.73716e8b.chunk.js",
+    "static/css/514.d67c0e91.chunk.css": "/portfolio-website/static/css/514.d67c0e91.chunk.css",
+    "static/js/514.7837cf3c.chunk.js": "/portfolio-website/static/js/514.7837cf3c.chunk.js",
     "static/css/866.969da540.chunk.css": "/portfolio-website/static/css/866.969da540.chunk.css",
     "static/js/866.16f53f23.chunk.js": "/portfolio-website/static/js/866.16f53f23.chunk.js",
     "static/css/4.4c5c3614.chunk.css": "/portfolio-website/static/css/4.4c5c3614.chunk.css",
@@ -26,6 +26,6 @@
   },
   "entrypoints": [
     "static/css/main.e5520578.css",
-    "static/js/main.4050e303.js"
+    "static/js/main.02aac576.js"
   ]
 }
