@@ -126,3 +126,83 @@
   gap: 0.5rem;
   margin-top: 0.35rem;
 }
+
+// ── GitHub / external links ───────────────────────────────────
+.project-links {
+  margin-top: 0.5rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $text-white;
+  background: color-mix(in srgb, var(--accent) 14%, rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: $transition-fast;
+
+  .link-ext { font-size: 0.7rem; opacity: 0.7; }
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+}
+
+// ── Featured badge ────────────────────────────────────────────
+.featured-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #06121d;
+  background: linear-gradient(120deg, var(--accent), #ffffff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+
+  svg { font-size: 0.7rem; }
+}
+
+// ── Featured (top) projects: full-width, highlighted ──────────
+.project-card.is-featured {
+  grid-column: 1 / -1;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 18%, transparent);
+
+  .project-title { font-size: 1.6rem; }
+
+  .project-icon-tile { font-size: 5rem; }
+
+  @media (min-width: 760px) {
+    flex-direction: row;
+
+    .project-visual {
+      width: 40%;
+      height: auto;
+      min-height: 280px;
+
+      &::after {
+        background: linear-gradient(90deg, transparent 55%, rgba(8, 10, 14, 0.55));
+      }
+    }
+
+    .project-body {
+      flex: 1;
+      padding: 2rem 2.25rem;
+      justify-content: center;
+    }
+  }
+}

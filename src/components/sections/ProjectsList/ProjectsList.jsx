@@ -1,6 +1,7 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar } from "@fortawesome/free-solid-svg-icons";
+import { faStar, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { projects } from "../../../data/projects";
 import useReveal from "../../../hooks/useReveal";
 import "./ProjectsList.scss";
@@ -22,13 +23,18 @@ const ProjectsList = () => {
           {projects.map((project, index) => (
             <article
               key={project.title}
-              className="project-card reveal"
+              className={`project-card reveal ${project.featured ? "is-featured" : ""}`}
               style={{
                 "--accent": project.accent || "#38b6ff",
                 transitionDelay: `${Math.min(index, 6) * 0.07}s`,
               }}
             >
               <div className="project-visual">
+                {project.featured && (
+                  <span className="featured-badge">
+                    <FontAwesomeIcon icon={faStar} /> Featured
+                  </span>
+                )}
                 {project.logo ? (
                   <img src={project.logo} alt={project.title} loading="lazy" />
                 ) : (
@@ -63,6 +69,21 @@ const ProjectsList = () => {
                     </span>
                   ))}
                 </div>
+
+                {project.github && (
+                  <div className="project-links">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link"
+                    >
+                      <FontAwesomeIcon icon={faGithub} />
+                      View on GitHub
+                      <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           ))}

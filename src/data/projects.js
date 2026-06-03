@@ -1,19 +1,52 @@
 // Featured projects. Each project renders an accent icon tile (icon + accent),
 // except where a real screenshot (logo) is provided.
+// `featured: true` projects are shown first as large, highlighted cards.
 import {
   faMicrochip,
-  faMicrophoneLines,
   faDiagramProject,
   faLayerGroup,
   faRobot,
   faEye,
   faStethoscope,
   faNetworkWired,
+  faHeadset,
 } from "@fortawesome/free-solid-svg-icons";
 
 import PlanPulseLogo from "../assets/images/planpulse.png";
 
 export const projects = [
+  {
+    title: "AI Voice Receptionist",
+    tagline: "Real-time, full-duplex voice agent with barge-in",
+    description:
+      "A locally-run, real-time voice AI receptionist for a dental practice. It captures live microphone audio, detects speech, transcribes it, reasons with an LLM that can call real tools (check availability, book appointments, transfer to a human), and speaks back through neural text-to-speech, all with natural barge-in so callers can talk over it and be heard instantly. Built as a modular, reusable voice pipeline: swap a persona and tool set to turn the same engine into any voice agent.",
+    technologies: [
+      "Python",
+      "OpenAI Tool Calling",
+      "faster-whisper",
+      "Silero VAD",
+      "Piper TTS",
+      "PortAudio",
+      "NumPy",
+    ],
+    highlights: ["Sub-200ms Barge-in", "Echo-aware Self-Voice Gating", "LLM Tool-Calling Agent"],
+    icon: faHeadset,
+    accent: "#4ecdc4",
+    github: "https://github.com/kaushikchaturvedula/AI-Voice-Receptionist",
+    featured: true,
+  },
+  {
+    title: "SwiftNet: High-Performance C++ Web Framework",
+    tagline: "Fastify-style ergonomics, systems-level speed",
+    description:
+      "A from-scratch C++23 web framework that pairs Fastify/FastAPI-style ergonomics with a lock-free, systems-level networking core. Per-core shared-nothing engines give each CPU core its own reactor, run queue, and connections with no hot-path mutexes, backed by a lock-free MPSC work-stealing scheduler that activates only under load imbalance. It adds a radix-tree router, compile-time JSON (Glaze), SIMD HTTP header parsing (NEON/AVX2/SSE2 with scalar fallback), and runtime auto-detection of the best I/O backend per platform (io_uring, kqueue, IOCP). Validated rigorously with differential fuzzing of SIMD paths, ThreadSanitizer-verified concurrency, and benchmarking that isolates true server performance.",
+    technologies: ["C++23", "Glaze", "io_uring", "kqueue", "IOCP", "SIMD (NEON/AVX)", "CMake"],
+    highlights: ["Per-core Shared-Nothing", "Lock-free Scheduler", "SIMD HTTP Parsing"],
+    icon: faNetworkWired,
+    accent: "#38b6ff",
+    github: "https://github.com/kaushikchaturvedula/swiftnet",
+    featured: true,
+  },
   {
     title: "VeloServe: LLM Inference Engine",
     tagline: "Low-latency, high-throughput model serving",
@@ -23,16 +56,6 @@ export const projects = [
     highlights: ["Continuous Batching", "Speculative Decoding", "Sub-100ms TTFT"],
     icon: faMicrochip,
     accent: "#38b6ff",
-  },
-  {
-    title: "EchoAgent: Real-Time Voice Agent",
-    tagline: "Streaming speech, sub-second turn latency",
-    description:
-      "A full-duplex voice agent pipeline: streaming ASR to LLM planning to streaming TTS, with barge-in, endpointing, and tool-calling. Async orchestration overlaps transcription and generation to keep end-to-end response under a second.",
-    technologies: ["Whisper", "WebRTC", "LiveKit", "LangGraph", "Streaming TTS", "FastAPI"],
-    highlights: ["Barge-in", "Tool Calling", "Full-Duplex Audio"],
-    icon: faMicrophoneLines,
-    accent: "#4ecdc4",
   },
   {
     title: "NexusRAG: Graph RAG Engine",
@@ -83,16 +106,6 @@ export const projects = [
     highlights: ["Medical AI", "Diagnostic Accuracy", "U-Net Architecture"],
     icon: faStethoscope,
     accent: "#ff6b6b",
-  },
-  {
-    title: "SwiftNet: Async C++ Networking",
-    tagline: "High-performance I/O library",
-    description:
-      "A modern C++ networking library built on io_uring, kqueue, and coroutines, tuned for CPU efficiency and high throughput under heavy concurrent load.",
-    technologies: ["Modern C++", "io_uring", "kqueue", "Coroutines", "Async I/O"],
-    highlights: ["High Performance", "Async I/O", "CPU Optimized"],
-    icon: faNetworkWired,
-    accent: "#38b6ff",
   },
   {
     title: "PlanPulse: Cloud-Native Tasks",
