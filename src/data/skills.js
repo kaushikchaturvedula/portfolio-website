@@ -7,6 +7,9 @@ import {
   faComments,
   faDiagramProject,
   faLayerGroup,
+  faServer,
+  faNetworkWired,
+  faGears,
 } from "@fortawesome/free-solid-svg-icons";
 
 export const skillDomains = [
@@ -126,6 +129,60 @@ export const skillDomains = [
       "Reranking",
       "Explainable Retrieval",
       "Long-Context",
+    ],
+  },
+  {
+    id: "backend-engineering",
+    title: "Backend Engineering",
+    icon: faServer,
+    accent: "#38b6ff",
+    summary:
+      "Designing scalable, reliable backend services and APIs that hold up under load.",
+    skills: [
+      "REST / gRPC APIs",
+      "Microservices",
+      "PostgreSQL / Redis",
+      "Message Queues (Kafka)",
+      "Docker / Kubernetes",
+      "CI/CD",
+      "Observability",
+      "Caching & Rate Limiting",
+    ],
+  },
+  {
+    id: "distributed-systems",
+    title: "Distributed & Parallel Systems",
+    icon: faNetworkWired,
+    accent: "#4ecdc4",
+    summary:
+      "Scaling computation across cores and machines with low-latency, lock-free concurrency.",
+    skills: [
+      "Distributed Systems",
+      "Multi-Threading",
+      "Lock-Free / Work-Stealing",
+      "Parallel Processing",
+      "Shared-Nothing / Per-Core",
+      "MPI / OpenMP",
+      "CUDA / GPU",
+      "High-Performance Computing",
+    ],
+  },
+  {
+    id: "systems-programming",
+    title: "Systems & Low-Level C/C++",
+    icon: faGears,
+    accent: "#fdcb6e",
+    summary:
+      "Performance-critical software close to the hardware, from networking cores to SIMD.",
+    skills: [
+      "C / C++23",
+      "Systems Programming",
+      "io_uring / kqueue / IOCP",
+      "SIMD (AVX2 / NEON)",
+      "Memory Management",
+      "Zero-Copy I/O",
+      "ThreadSanitizer",
+      "Linux Internals",
     ],
   },
 ];
