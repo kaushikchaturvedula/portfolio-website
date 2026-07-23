@@ -14,8 +14,9 @@ const ExperienceTimeline = () => {
         <span className="section-eyebrow reveal">Career</span>
         <h2 className="section-title reveal">Professional Experience</h2>
         <p className="section-lead reveal">
-          From payments infrastructure and HPC research to AI-driven healthcare
-          platforms, building systems that ship and scale.
+          A track record across enterprise ML, AI-driven healthcare, and global
+          payments infrastructure, turning research-grade models into production
+          systems that ship, scale, and stay reliable.
         </p>
 
         <div className="timeline">

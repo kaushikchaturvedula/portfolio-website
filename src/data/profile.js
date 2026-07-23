@@ -22,7 +22,7 @@ export const profile = {
   bio: [
     "I design and ship intelligent systems where <strong>deep learning</strong>, <strong>large language models</strong>, and <strong>distributed systems engineering</strong> meet. My focus is the hard part of applied AI: making models fast, grounded, and reliable enough to run in production.",
     "Lately I've gone deep on <strong>inference engineering</strong>, squeezing latency and cost out of LLM serving with quantization, KV-cache optimization, continuous batching, and speculative decoding. I build <strong>real-time voice agents</strong> with streaming ASR, barge-in, and sub-second turn latency, and I architect <strong>Graph RAG</strong> and <strong>vectorless RAG</strong> (paged document indexing) pipelines that retrieve by reasoning rather than nearest-neighbor lookups.",
-    "My background spans <strong>reinforcement learning</strong>, agentic orchestration (LangGraph, MCP), and cloud-native backend engineering in C++, Python, Java, and JavaScript, building adaptive systems that learn, reason, and scale.",
+    "Underneath the AI work is a <strong>systems engineer</strong>. My background spans <strong>reinforcement learning</strong>, agentic orchestration (LangGraph, MCP), and cloud-native backend engineering in C++, Python, Java, and JavaScript, down to lock-free, per-core networking cores and SIMD-accelerated hot paths. I build adaptive systems that learn, reason, and scale.",
   ],
 
   social: {

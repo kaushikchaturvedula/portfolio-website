@@ -1,20 +1,42 @@
 // Featured projects. Each project renders an accent icon tile (icon + accent),
 // except where a real screenshot (logo) is provided.
 // `featured: true` projects are shown first as large, highlighted cards.
+// Links: `github` (code) plus optional `demo` and `blog`.
 import {
-  faMicrochip,
   faDiagramProject,
-  faLayerGroup,
-  faRobot,
-  faEye,
   faStethoscope,
   faNetworkWired,
   faHeadset,
+  faHelmetSafety,
+  faImage,
+  faFileWaveform,
+  faPlaneUp,
 } from "@fortawesome/free-solid-svg-icons";
 
 import PlanPulseLogo from "../assets/images/planpulse.png";
 
 export const projects = [
+  {
+    title: "FORGE: Multimodal Voice Copilot",
+    tagline: "Real-time assistant for industrial technicians",
+    description:
+      "A real-time multimodal voice copilot for industrial technicians built on Qwen-Omni-Realtime: proactive threshold alerting, an async diagnostic agent, and autonomous workflow chaining, all gated by LOTO/PPE safety checks. Ships a live Three.js 3D view and is deployed on Alibaba Cloud ECS behind Caddy TLS with 190+ tests.",
+    technologies: [
+      "Qwen-Omni-Realtime",
+      "Streaming Audio",
+      "Three.js",
+      "Alibaba Cloud ECS",
+      "Caddy TLS",
+      "Python",
+    ],
+    highlights: ["Proactive Alerting", "LOTO/PPE Safety Gating", "190+ Tests"],
+    icon: faHelmetSafety,
+    accent: "#f59e0b",
+    github: "https://github.com/kaushikchaturvedula/FORGE",
+    demo: "https://youtu.be/ifMU-fvNbVk",
+    blog: "https://medium.com/@kaushikchaturvedula/building-forge-a-voice-co-pilot-that-sees-the-machine-9a702b4c2147",
+    featured: true,
+  },
   {
     title: "AI Voice Receptionist",
     tagline: "Real-time, full-duplex voice agent with barge-in",
@@ -48,54 +70,75 @@ export const projects = [
     featured: true,
   },
   {
-    title: "VeloServe: LLM Inference Engine",
-    tagline: "Low-latency, high-throughput model serving",
+    title: "PixelRAG: Screenshot RAG Research",
+    tagline: "Content-aware visual chunking for VLM retrieval",
     description:
-      "A production inference server for open-weight LLMs. Implements paged KV-cache, continuous (in-flight) batching, and speculative decoding to push tokens/sec while holding p99 latency low. INT4/INT8 quantization and CUDA-graph capture cut memory and per-step overhead.",
-    technologies: ["CUDA", "vLLM", "TensorRT-LLM", "Triton", "PagedAttention", "Quantization"],
-    highlights: ["Continuous Batching", "Speculative Decoding", "Sub-100ms TTFT"],
-    icon: faMicrochip,
-    accent: "#38b6ff",
-  },
-  {
-    title: "NexusRAG: Graph RAG Engine",
-    tagline: "Retrieval that reasons over a knowledge graph",
-    description:
-      "Builds an entity-and-relationship knowledge graph from a corpus, then answers questions by traversing multi-hop paths and synthesizing grounded responses. Community summarization enables global, corpus-wide questions that flat vector search can't answer.",
-    technologies: ["Neo4j", "LLM Extraction", "Cypher", "LangGraph", "Embeddings", "FastAPI"],
-    highlights: ["Multi-Hop Reasoning", "Entity Graph", "Global Summaries"],
-    icon: faDiagramProject,
-    accent: "#38ef7d",
-  },
-  {
-    title: "PageIndex: Vectorless RAG",
-    tagline: "Paged document indexing, no vector DB",
-    description:
-      "A retrieval system that skips embeddings entirely. Documents are parsed into a hierarchical page/section tree, and an LLM navigates the index, selecting pages by reasoning over titles and summaries, to fetch exactly the right context. Cheaper, explainable, and free of vector-store drift.",
-    technologies: ["Paged Indexing", "Tree Search", "LLM Routing", "Reranking", "Python"],
-    highlights: ["No Embeddings", "Explainable Retrieval", "Hierarchical Index"],
-    icon: faLayerGroup,
+      "Research on content-aware visual chunking in screenshot RAG: a DOM-boundary-aware chunker paired with hierarchical retrieve-then-expand retrieval and a VLM QA harness. Surfaced a reader-retriever tradeoff and a layout-gating effect, with every number auto-generated for full reproducibility.",
+    technologies: [
+      "VLMs",
+      "DOM-Aware Chunking",
+      "Hierarchical Retrieval",
+      "Evaluation Harness",
+      "Python",
+    ],
+    highlights: ["Reader-Retriever Tradeoff", "Layout Gating", "Reproducible Results"],
+    icon: faImage,
     accent: "#a78bfa",
+    github: "https://github.com/kaushikchaturvedula/PixelRAG",
   },
   {
-    title: "InSightAI: Multimodal VQA",
-    tagline: "Vision-language reasoning in real time",
+    title: "VoxaCare: Voice Agent for Lab Reports",
+    tagline: "Explains medical results out loud, in real time",
     description:
-      "Real-time Visual Question Answering combining vision transformers with LLM reasoning: CLIP ViT-L/14 embeddings, LLaMA-3 8B synthesis, and agentic RAG with GPT-4o planning over multimodal inputs.",
-    technologies: ["PyTorch", "CLIP", "LLaMA-3", "GPT-4o", "OpenSearch", "Docker"],
-    highlights: ["Vision-Language", "Multimodal Fusion", "GPU Inference"],
-    icon: faEye,
+      "A real-time voice agent that explains medical lab reports from uploaded PDFs and images. A streaming speech pipeline (ASR → LLM + tools → TTS) runs over low-latency WebSockets with barge-in interruption, session memory, and structured document extraction.",
+    technologies: [
+      "Streaming ASR",
+      "LLM Tool Calling",
+      "TTS",
+      "WebSockets",
+      "Document Extraction",
+      "Python",
+    ],
+    highlights: ["Barge-in Interruption", "Session Memory", "PDF / Image Intake"],
+    icon: faFileWaveform,
     accent: "#74b9ff",
+    github: "https://github.com/kaushikchaturvedula/voxacare",
   },
   {
-    title: "RL Control Playground",
-    tagline: "Policy optimization for continuous control",
+    title: "UAV Telemetry Assistant",
+    tagline: "Multi-agent reasoning over flight logs",
     description:
-      "A reinforcement-learning lab implementing PPO, SAC, and DQN for continuous-control benchmarks, with reward shaping, vectorized environments, and experiment tracking to study sample efficiency and stability.",
-    technologies: ["PyTorch", "Gymnasium", "PPO", "SAC", "Stable-Baselines3", "Weights & Biases"],
-    highlights: ["PPO / SAC", "Vectorized Envs", "Reward Shaping"],
-    icon: faRobot,
-    accent: "#fdcb6e",
+      "A volunteer project with ArenaAI: a multi-agent LangGraph system that answers natural-language questions about any flight detail, backed by both short- and long-term memory. It reasons over MAVLink log data to explain flight events and surface real-time insights.",
+    technologies: [
+      "LangGraph",
+      "Multi-Agent Systems",
+      "MAVLink",
+      "Long-Term Memory",
+      "Python",
+    ],
+    highlights: ["Multi-Agent", "MAVLink Log Reasoning", "Real-Time Insights"],
+    icon: faPlaneUp,
+    accent: "#38ef7d",
+    github: "https://github.com/kaushikchaturvedula/UAVLogViewer",
+  },
+  {
+    title: "Pricing Program Graph RAG",
+    tagline: "Plain-English questions over a pricing knowledge graph",
+    description:
+      "A local Graph-RAG app over a synthetic pricing, program, and rebate knowledge graph (73 nodes / 115 edges in an embedded Kùzu database, no server required). Questions asked in plain English are translated to read-only Cypher by an LLM prompted with the graph schema, canonical entity names, and curated examples; a guard rejects any non-read query before execution. Matched rows are resolved back into a connected subgraph and rendered interactively alongside a short natural-language answer, so every result is explainable.",
+    technologies: [
+      "Kùzu",
+      "Cypher",
+      "GPT-4o",
+      "Graph RAG",
+      "Streamlit",
+      "pyvis",
+      "Python",
+    ],
+    highlights: ["NL to Cypher", "Read-Only Query Guard", "Explainable Subgraph"],
+    icon: faDiagramProject,
+    accent: "#a78bfa",
+    github: "https://github.com/kaushikchaturvedula/pricing-program-graph-rag",
   },
   {
     title: "Cancer Classification using CNN",

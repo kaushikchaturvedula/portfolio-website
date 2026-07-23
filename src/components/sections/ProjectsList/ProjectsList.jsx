@@ -1,6 +1,11 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar, faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import {
+  faStar,
+  faArrowUpRightFromSquare,
+  faCirclePlay,
+  faBookOpen,
+} from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { projects } from "../../../data/projects";
 import useReveal from "../../../hooks/useReveal";
@@ -70,18 +75,47 @@ const ProjectsList = () => {
                   ))}
                 </div>
 
-                {project.github && (
+                {(project.github || project.demo || project.blog) && (
                   <div className="project-links">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link"
-                    >
-                      <FontAwesomeIcon icon={faGithub} />
-                      View on GitHub
-                      <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
-                    </a>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link"
+                        aria-label={`${project.title} — source code`}
+                      >
+                        <FontAwesomeIcon icon={faGithub} />
+                        Code
+                        <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link"
+                        aria-label={`${project.title} — demo video`}
+                      >
+                        <FontAwesomeIcon icon={faCirclePlay} />
+                        Demo
+                        <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
+                      </a>
+                    )}
+                    {project.blog && (
+                      <a
+                        href={project.blog}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link"
+                        aria-label={`${project.title} — blog post`}
+                      >
+                        <FontAwesomeIcon icon={faBookOpen} />
+                        Blog
+                        <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
+                      </a>
+                    )}
                   </div>
                 )}
               </div>

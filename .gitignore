@@ -11,6 +11,10 @@
 # production
 /build
 
+# compiled Sass output (sources are .scss; CRA compiles .scss directly)
+src/**/*.css
+src/**/*.css.map
+
 # misc
 .DS_Store
 .env
