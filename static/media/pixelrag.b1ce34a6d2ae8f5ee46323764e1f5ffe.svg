@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="PixelRAG screenshot chunking artwork">
+  <defs>
+    <linearGradient id="px-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1017"/>
+      <stop offset="1" stop-color="#161a24"/>
+    </linearGradient>
+    <radialGradient id="px-glow" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#a78bfa" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="px-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="px-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#px-bg)"/>
+  <rect width="800" height="450" fill="url(#px-grid)"/>
+  <rect width="800" height="450" fill="url(#px-glow)"/>
+
+  <!-- retrieval tree (retrieve-then-expand) -->
+  <g stroke="#a78bfa" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M120 150 v60 h34 M120 210 v70 h34"/>
+  </g>
+  <circle cx="120" cy="150" r="9" fill="#a78bfa"/>
+  <circle cx="158" cy="210" r="7" fill="#7c66c9"/>
+  <circle cx="158" cy="280" r="7" fill="#7c66c9"/>
+  <path d="M170 212 h44 M170 280 h30" stroke="#a78bfa" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- browser window -->
+  <g>
+    <rect x="228" y="78" width="392" height="294" rx="14" fill="#121722" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+    <path d="M228 116 h392" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <circle cx="252" cy="97" r="5" fill="#ff5f57"/>
+    <circle cx="270" cy="97" r="5" fill="#febc2e"/>
+    <circle cx="288" cy="97" r="5" fill="#28c840"/>
+    <rect x="312" y="90" width="180" height="14" rx="7" fill="#ffffff" opacity="0.08"/>
+
+    <!-- content mosaic: DOM-boundary chunks -->
+    <g fill="#1c2331" stroke="#ffffff" stroke-opacity="0.08">
+      <rect x="248" y="134" width="352" height="44" rx="6"/>
+      <rect x="248" y="190" width="168" height="76" rx="6"/>
+      <rect x="248" y="278" width="168" height="72" rx="6"/>
+      <rect x="428" y="278" width="172" height="72" rx="6"/>
+    </g>
+    <!-- highlighted retrieved chunk -->
+    <rect x="428" y="190" width="172" height="76" rx="6" fill="#a78bfa" opacity="0.16"/>
+    <rect x="428" y="190" width="172" height="76" rx="6" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+    <!-- secondary highlight -->
+    <rect x="248" y="190" width="168" height="76" rx="6" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+
+    <!-- text lines inside chunks -->
+    <g fill="#ffffff" opacity="0.14">
+      <rect x="262" y="148" width="200" height="8" rx="4"/>
+      <rect x="262" y="162" width="130" height="8" rx="4"/>
+      <rect x="262" y="204" width="120" height="7" rx="3.5"/>
+      <rect x="262" y="219" width="138" height="7" rx="3.5"/>
+      <rect x="262" y="234" width="104" height="7" rx="3.5"/>
+      <rect x="262" y="292" width="130" height="7" rx="3.5"/>
+      <rect x="262" y="307" width="112" height="7" rx="3.5"/>
+      <rect x="443" y="292" width="140" height="7" rx="3.5"/>
+      <rect x="443" y="307" width="118" height="7" rx="3.5"/>
+    </g>
+    <g fill="#cdbcff" opacity="0.75">
+      <rect x="443" y="204" width="128" height="7" rx="3.5"/>
+      <rect x="443" y="219" width="142" height="7" rx="3.5"/>
+      <rect x="443" y="234" width="96" height="7" rx="3.5"/>
+    </g>
+  </g>
+
+  <!-- magnifier over the retrieved chunk -->
+  <g>
+    <circle cx="612" cy="332" r="44" fill="#a78bfa" opacity="0.10"/>
+    <circle cx="612" cy="332" r="44" fill="none" stroke="#a78bfa" stroke-width="4"/>
+    <path d="M645 365 l34 34" stroke="#a78bfa" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#cdbcff" opacity="0.85">
+      <rect x="590" y="316" width="46" height="6" rx="3"/>
+      <rect x="590" y="330" width="34" height="6" rx="3"/>
+      <rect x="590" y="344" width="42" height="6" rx="3"/>
+    </g>
+  </g>
+
+  <!-- soft accents -->
+  <circle cx="700" cy="120" r="26" fill="#a78bfa" opacity="0.10" filter="url(#px-soft)"/>
+  <circle cx="150" cy="360" r="22" fill="#a78bfa" opacity="0.10" filter="url(#px-soft)"/>
+</svg>
