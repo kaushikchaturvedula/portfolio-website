@@ -14,6 +14,14 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 import PlanPulseLogo from "../assets/images/planpulse.png";
+import SwiftNetLogo from "../assets/images/swiftnet.png";
+import UavAssistantLogo from "../assets/images/uav_assistant.png";
+import CancerClassificationLogo from "../assets/images/cancer_classification.png";
+import ForgeArt from "../assets/images/forge.svg";
+import VoiceReceptionistArt from "../assets/images/ai_voice_receptionist.svg";
+import PixelRagArt from "../assets/images/pixelrag.svg";
+import VoxaCareArt from "../assets/images/voxacare.svg";
+import PricingGraphRagArt from "../assets/images/pricing_graph_rag.svg";
 
 export const projects = [
   {
@@ -30,6 +38,7 @@ export const projects = [
       "Python",
     ],
     highlights: ["Proactive Alerting", "LOTO/PPE Safety Gating", "190+ Tests"],
+    logo: ForgeArt,
     icon: faHelmetSafety,
     accent: "#f59e0b",
     github: "https://github.com/kaushikchaturvedula/FORGE",
@@ -52,6 +61,7 @@ export const projects = [
       "NumPy",
     ],
     highlights: ["Sub-200ms Barge-in", "Echo-aware Self-Voice Gating", "LLM Tool-Calling Agent"],
+    logo: VoiceReceptionistArt,
     icon: faHeadset,
     accent: "#4ecdc4",
     github: "https://github.com/kaushikchaturvedula/AI-Voice-Receptionist",
@@ -63,6 +73,7 @@ export const projects = [
       "A from-scratch C++23 web framework that pairs Fastify/FastAPI-style ergonomics with a lock-free, systems-level networking core. Per-core shared-nothing engines give each CPU core its own reactor, run queue, and connections with no hot-path mutexes, backed by a lock-free MPSC work-stealing scheduler that activates only under load imbalance. It adds a radix-tree router, compile-time JSON (Glaze), SIMD HTTP header parsing (NEON/AVX2/SSE2 with scalar fallback), and runtime auto-detection of the best I/O backend per platform (io_uring, kqueue, IOCP). Validated rigorously with differential fuzzing of SIMD paths, ThreadSanitizer-verified concurrency, and benchmarking that isolates true server performance.",
     technologies: ["C++23", "Glaze", "io_uring", "kqueue", "IOCP", "SIMD (NEON/AVX)", "CMake"],
     highlights: ["Per-core Shared-Nothing", "Lock-free Scheduler", "SIMD HTTP Parsing"],
+    logo: SwiftNetLogo,
     icon: faNetworkWired,
     accent: "#38b6ff",
     github: "https://github.com/kaushikchaturvedula/swiftnet",
@@ -80,6 +91,7 @@ export const projects = [
       "Python",
     ],
     highlights: ["Reader-Retriever Tradeoff", "Layout Gating", "Reproducible Results"],
+    logo: PixelRagArt,
     icon: faImage,
     accent: "#a78bfa",
     github: "https://github.com/kaushikchaturvedula/PixelRAG",
@@ -98,6 +110,7 @@ export const projects = [
       "Python",
     ],
     highlights: ["Barge-in Interruption", "Session Memory", "PDF / Image Intake"],
+    logo: VoxaCareArt,
     icon: faFileWaveform,
     accent: "#74b9ff",
     github: "https://github.com/kaushikchaturvedula/voxacare",
@@ -115,6 +128,7 @@ export const projects = [
       "Python",
     ],
     highlights: ["Multi-Agent", "MAVLink Log Reasoning", "Real-Time Insights"],
+    logo: UavAssistantLogo,
     icon: faPlaneUp,
     accent: "#38ef7d",
     github: "https://github.com/kaushikchaturvedula/UAVLogViewer",
@@ -134,6 +148,7 @@ export const projects = [
       "Python",
     ],
     highlights: ["NL to Cypher", "Read-Only Query Guard", "Explainable Subgraph"],
+    logo: PricingGraphRagArt,
     icon: faDiagramProject,
     accent: "#a78bfa",
     github: "https://github.com/kaushikchaturvedula/pricing-program-graph-rag",
@@ -145,6 +160,7 @@ export const projects = [
       "DenseNet-based U-Net architectures for cancer image classification, achieving improved diagnostic accuracy and interpretability on medical imaging datasets.",
     technologies: ["PyTorch", "DenseNet", "U-Net", "CNN", "Medical Imaging"],
     highlights: ["Medical AI", "Diagnostic Accuracy", "U-Net Architecture"],
+    logo: CancerClassificationLogo,
     icon: faStethoscope,
     accent: "#ff6b6b",
   },
