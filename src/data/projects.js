@@ -55,7 +55,6 @@ export const projects = [
     icon: faHeadset,
     accent: "#4ecdc4",
     github: "https://github.com/kaushikchaturvedula/AI-Voice-Receptionist",
-    featured: true,
   },
   {
     title: "SwiftNet: High-Performance C++ Web Framework",
@@ -67,7 +66,6 @@ export const projects = [
     icon: faNetworkWired,
     accent: "#38b6ff",
     github: "https://github.com/kaushikchaturvedula/swiftnet",
-    featured: true,
   },
   {
     title: "PixelRAG: Screenshot RAG Research",

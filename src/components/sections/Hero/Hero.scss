@@ -7,8 +7,6 @@
   min-height: calc(100vh - #{$nav-height});
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
   padding: 4rem clamp(1.25rem, 4vw, 3rem) 5rem;
   overflow: hidden;
 }
@@ -87,11 +85,32 @@
   .aurora { animation: none; }
 }
 
+// ── Two-column layout: copy left, inference console right ──
+.hero-inner {
+  width: 100%;
+  max-width: $content-max;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+
+  @media (max-width: 1023px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
 .hero-content {
-  max-width: 860px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  text-align: left;
+
+  @media (max-width: 1023px) {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 .hero-badge {
@@ -111,7 +130,7 @@
 }
 
 .hero-name {
-  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -121,8 +140,8 @@
 }
 
 .hero-role-line {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  margin-top: 0.75rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  margin-top: 0.85rem;
   color: $text-light;
   @include fadeInUp(0.2s);
 }
@@ -134,18 +153,20 @@
 }
 
 .hero-tagline {
-  margin-top: 1.5rem;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-  font-weight: 600;
-  color: $text-white;
+  margin-top: 1.4rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  @include gradientText($text-white, $primary-color);
   @include fadeInUp(0.3s);
 }
 
 .hero-intro {
   margin-top: 0.85rem;
-  max-width: 640px;
+  max-width: 560px;
   color: $text-muted;
-  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+  line-height: 1.7;
   @include fadeInUp(0.4s);
 }
 
@@ -153,9 +174,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  justify-content: center;
   margin-top: 2.25rem;
   @include fadeInUp(0.5s);
+
+  @media (max-width: 1023px) {
+    justify-content: center;
+  }
 }
 
 .hero-socials {
@@ -174,5 +198,179 @@
       transform: translateY(-3px);
       filter: drop-shadow(0 0 10px rgba($primary-color, 0.6));
     }
+  }
+}
+
+// ── Inference console panel ──
+.hero-console {
+  min-width: 0; // allow the grid column to shrink without overflow
+  border-radius: $border-radius;
+  overflow: hidden;
+  @include glassEffect(0.05);
+  border-color: rgba($primary-color, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 45px rgba($primary-color, 0.12),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  @include fadeInUp(0.35s);
+
+  @media (max-width: 1023px) {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+.console-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.console-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+
+  &.dot-red    { background: #ff5f57; }
+  &.dot-yellow { background: #febc2e; }
+  &.dot-green  { background: #28c840; }
+}
+
+.console-title {
+  margin-left: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: $text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $success-color;
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $success-color;
+    box-shadow: 0 0 8px rgba($success-color, 0.8);
+    animation: livePulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.8); }
+}
+
+.console-body {
+  padding: 1.3rem 1.4rem 1.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+  line-height: 2.05;
+  color: $text-light;
+}
+
+.console-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  // staggered reveal, one line after another
+  opacity: 0;
+  transform: translateY(6px);
+  animation: consoleReveal 0.45s ease forwards;
+  animation-delay: calc(0.55s + var(--line-index, 0) * 0.35s);
+
+  &.line-cmd {
+    color: $text-white;
+    font-weight: 600;
+  }
+
+  &.line-metric {
+    color: $amber;
+
+    .console-tag {
+      color: $amber;
+      border-color: rgba($amber, 0.45);
+      background: rgba($amber, 0.10);
+    }
+  }
+
+  &.line-caret {
+    // caret line appears after every console line has revealed
+    animation-delay: calc(0.55s + 7 * 0.35s);
+  }
+}
+
+@keyframes consoleReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.console-prompt {
+  color: $success-color;
+  font-weight: 700;
+}
+
+.console-tag {
+  flex-shrink: 0;
+  display: inline-block;
+  min-width: 2.6rem;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: $primary-color;
+  border: 1px solid rgba($primary-color, 0.4);
+  background: rgba($primary-color, 0.10);
+  border-radius: 6px;
+  padding: 0.05rem 0.4rem;
+  line-height: 1.6;
+}
+
+.console-caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.05em;
+  transform: translateY(0.18em);
+  background: $primary-color;
+  box-shadow: 0 0 8px rgba($primary-color, 0.8);
+  animation: caretBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes caretBlink {
+  to { visibility: hidden; }
+}
+
+// Reduced motion: everything visible, nothing animating
+@include respectMotion {
+  .console-line {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .console-caret,
+  .console-live .live-dot {
+    animation: none;
   }
 }
