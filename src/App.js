@@ -9,6 +9,7 @@ import "./components/PageTransition/pageTransition.scss";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ExperiencePage = lazy(() => import("./pages/ExperiencePage"));
+const ResearchPage = lazy(() => import("./pages/ResearchPage"));
 const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
 const SkillsPage = lazy(() => import("./pages/SkillsPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
@@ -38,6 +39,7 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/experience" element={<ExperiencePage />} />
+                <Route path="/research" element={<ResearchPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/skills" element={<SkillsPage />} />
                 <Route path="/contact" element={<ContactPage />} />

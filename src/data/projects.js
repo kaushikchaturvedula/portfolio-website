@@ -8,7 +8,6 @@ import {
   faNetworkWired,
   faHeadset,
   faHelmetSafety,
-  faImage,
   faFileWaveform,
   faPlaneUp,
 } from "@fortawesome/free-solid-svg-icons";
@@ -19,7 +18,6 @@ import UavAssistantLogo from "../assets/images/uav_assistant.png";
 import CancerClassificationLogo from "../assets/images/cancer_classification.png";
 import ForgeArt from "../assets/images/forge.svg";
 import VoiceReceptionistArt from "../assets/images/ai_voice_receptionist.svg";
-import PixelRagArt from "../assets/images/pixelrag.svg";
 import VoxaCareArt from "../assets/images/voxacare.svg";
 import PricingGraphRagArt from "../assets/images/pricing_graph_rag.svg";
 import { forgeAward } from "./awards";
@@ -79,24 +77,6 @@ export const projects = [
     icon: faNetworkWired,
     accent: "#38b6ff",
     github: "https://github.com/kaushikchaturvedula/swiftnet",
-  },
-  {
-    title: "PixelRAG: Screenshot RAG Research",
-    tagline: "Content-aware visual chunking for VLM retrieval",
-    description:
-      "Research on content-aware visual chunking in screenshot RAG: a DOM-boundary-aware chunker paired with hierarchical retrieve-then-expand retrieval and a VLM QA harness. Surfaced a reader-retriever tradeoff and a layout-gating effect, with every number auto-generated for full reproducibility.",
-    technologies: [
-      "VLMs",
-      "DOM-Aware Chunking",
-      "Hierarchical Retrieval",
-      "Evaluation Harness",
-      "Python",
-    ],
-    highlights: ["Reader-Retriever Tradeoff", "Layout Gating", "Reproducible Results"],
-    logo: PixelRagArt,
-    icon: faImage,
-    accent: "#a78bfa",
-    github: "https://github.com/kaushikchaturvedula/PixelRAG",
   },
   {
     title: "VoxaCare: Voice Agent for Lab Reports",

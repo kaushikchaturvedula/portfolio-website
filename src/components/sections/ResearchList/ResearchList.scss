@@ -1,0 +1,267 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.research-section {
+  position: relative;
+
+  // ambient wash distinct to this page, matching the SkillsGrid treatment
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(700px 500px at 12% 8%, rgba($violet, 0.09), transparent 60%),
+      radial-gradient(700px 500px at 88% 92%, rgba($primary-color, 0.07), transparent 60%);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+.research-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.research-card {
+  // The card introduces its own `--accent`, so the readable ink is re-derived
+  // here (see the accentScope mixin for why this cannot live on :root).
+  @include accentScope;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  border-radius: $border-radius;
+  @include glassEffect(0.05);
+  border-top: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 0 26px color-mix(in srgb, var(--accent) var(--tint-fill-strong), transparent),
+      var(--shadow-lift);
+  }
+}
+
+// ── Header ────────────────────────────────────────────────────
+.research-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.research-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 1.45rem;
+  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) var(--tint-fill), transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) var(--tint-border), transparent);
+}
+
+.research-title {
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: $text-white;
+  text-wrap: balance;
+}
+
+.research-tagline {
+  margin-top: 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+// ── Figure + abstract ─────────────────────────────────────────
+.research-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Deliberately NOT given the `.project-visual` scrim. That fade exists because
+// project artwork runs flush to the card edge and has to dissolve into the body;
+// this is a bounded, bordered figure meant to be looked at, and fading half of
+// it away just muddies the diagram. The border and radius are what frame it
+// against the light card.
+.research-figure {
+  margin: 0;
+  border-radius: $border-radius-sm;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+
+  img {
+    display: block;
+    width: 100%;
+    // The artwork is authored 800×450, so this crops nothing.
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.research-summary {
+  color: $text-light;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+// ── Headline results ──────────────────────────────────────────
+.results-heading {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: $text-muted;
+  margin-bottom: 0.85rem;
+}
+
+.results-lead {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.results-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+}
+
+// Stat tile: label, figure, and the test that produced it. The value wears a
+// text token — only the arrow between the two figures carries the accent, so
+// the number never relies on colour to be read.
+.result-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: $border-radius-sm;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+.result-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.result-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $text-white;
+}
+
+.result-from {
+  color: $text-muted;
+  font-weight: 600;
+}
+
+.result-arrow {
+  font-size: 0.78rem;
+  color: var(--accent-ink);
+  transform: translateY(-0.15em);
+}
+
+.result-test {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: $text-muted;
+}
+
+// ── Negative-result callout ───────────────────────────────────
+.research-finding {
+  padding: 1rem 1.15rem;
+  border-radius: $border-radius-sm;
+  background: color-mix(in srgb, var(--accent) var(--tint-fill), transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) var(--tint-border), transparent);
+  border-left-width: 3px;
+
+  p {
+    margin-top: 0.35rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: $text-light;
+  }
+}
+
+.finding-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+// ── Methods & links ───────────────────────────────────────────
+.research-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.method-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: $text-light;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) var(--tint-fill), var(--surface-raised));
+  border: 1px solid color-mix(in srgb, var(--accent) var(--tint-border), transparent);
+  transition: $transition-fast;
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) var(--tint-fill-strong), transparent);
+    transform: translateY(-2px);
+  }
+}
+
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.research-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $text-white;
+  background: color-mix(in srgb, var(--accent) var(--tint-fill), var(--surface-raised));
+  border: 1px solid color-mix(in srgb, var(--accent) var(--tint-border), transparent);
+  transition: $transition-fast;
+
+  .link-ext { font-size: 0.7rem; opacity: 0.7; }
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) var(--tint-fill-strong), transparent);
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) var(--tint-border), transparent);
+  }
+}

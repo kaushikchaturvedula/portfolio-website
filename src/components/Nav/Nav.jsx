@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "About" },
   { to: "/experience", label: "Experience" },
+  { to: "/research", label: "Research" },
   { to: "/projects", label: "Projects" },
   { to: "/skills", label: "Skills" },
   { to: "/contact", label: "Contact" },

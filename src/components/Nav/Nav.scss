@@ -127,6 +127,28 @@
   padding: 0.5rem;
 }
 
+// ── Narrow desktop ────────────────────────────────────────────
+// Just above the mobile breakpoint the seven links plus the toggle and the
+// socials are wider than the bar, and .main-nav is fixed — the overflow never
+// gets a scrollbar, so the icons would simply be unreachable. Tighten the same
+// spacing values instead of dropping anything from the bar. At the default
+// spacing the bar only clears its own 4vw padding from ~977px up (and ~16px
+// later again wherever a classic scrollbar takes width off the viewport), so
+// the tightening has to hold to 992px, not stop at 960px.
+@media (min-width: 861px) and (max-width: 992px) {
+  .nav-panel {
+    gap: 1.1rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.55rem;
+  }
+
+  .nav-socials {
+    padding-left: 0.9rem;
+  }
+}
+
 // ── Mobile ────────────────────────────────────────────────────
 @media (max-width: 860px) {
   .mobile-menu-toggle {
@@ -144,6 +166,11 @@
     justify-content: flex-start;
     gap: 1.5rem;
     padding: 2rem 1.75rem;
+    // Body scroll is locked while the drawer is open, so the drawer itself has
+    // to carry the overflow: at short viewports (a 568px-tall phone, or any
+    // landscape phone) the links + socials are taller than 100vh - $nav-height.
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--panel-bg);
     backdrop-filter: blur(20px);
     border-left: 1px solid var(--border-subtle);

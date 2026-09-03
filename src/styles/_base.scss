@@ -70,6 +70,20 @@ img {
   @include container;
 }
 
+// Text for assistive tech only. Use where an icon carries meaning that would
+// otherwise be lost, since decorative SVGs are hidden from screen readers.
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .section {
   position: relative;
   z-index: $z-content;
