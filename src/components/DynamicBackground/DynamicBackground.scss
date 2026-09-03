@@ -1,3 +1,16 @@
+// The overlay is a fixed full-viewport wash, so its base layer cannot stay a
+// hardcoded near-black or it would paint over the light page. These two stops
+// live here (not in `_theme.scss`) because only this layer consumes them.
+:root {
+  --bg-overlay-a: rgba(13, 13, 13, 0.9);
+  --bg-overlay-b: rgba(26, 26, 26, 0.95);
+}
+
+html[data-theme='light'] {
+  --bg-overlay-a: rgba(250, 252, 255, 0.72);
+  --bg-overlay-b: rgba(238, 243, 249, 0.82);
+}
+
 .dynamic-background {
   position: fixed;
   top: 0;
@@ -27,7 +40,7 @@
     radial-gradient(circle at 20% 50%, rgba(56, 182, 255, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 40% 80%, rgba(78, 205, 196, 0.08) 0%, transparent 50%),
-    linear-gradient(135deg, rgba(13, 13, 13, 0.9) 0%, rgba(26, 26, 26, 0.95) 100%);
+    linear-gradient(135deg, var(--bg-overlay-a) 0%, var(--bg-overlay-b) 100%);
   animation: gradientShift 30s ease-in-out infinite;
 }
 
@@ -37,14 +50,14 @@
       radial-gradient(circle at 20% 50%, rgba(56, 182, 255, 0.08) 0%, transparent 50%),
       radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.08) 0%, transparent 50%),
       radial-gradient(circle at 40% 80%, rgba(78, 205, 196, 0.08) 0%, transparent 50%),
-      linear-gradient(135deg, rgba(13, 13, 13, 0.9) 0%, rgba(26, 26, 26, 0.95) 100%);
+      linear-gradient(135deg, var(--bg-overlay-a) 0%, var(--bg-overlay-b) 100%);
   }
   50% {
     background: 
       radial-gradient(circle at 60% 70%, rgba(56, 182, 255, 0.1) 0%, transparent 50%),
       radial-gradient(circle at 30% 30%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
       radial-gradient(circle at 80% 60%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
-      linear-gradient(135deg, rgba(13, 13, 13, 0.9) 0%, rgba(26, 26, 26, 0.95) 100%);
+      linear-gradient(135deg, var(--bg-overlay-a) 0%, var(--bg-overlay-b) 100%);
   }
 }
 
@@ -128,7 +141,7 @@
   
   .gradient-overlay {
     animation: none; // Disable gradient animation on small screens
-    background: linear-gradient(135deg, rgba(13, 13, 13, 0.95) 0%, rgba(26, 26, 26, 0.98) 100%);
+    background: linear-gradient(135deg, var(--bg-overlay-a) 0%, var(--bg-overlay-b) 100%);
   }
 }
 
@@ -140,6 +153,6 @@
   }
   
   .gradient-overlay {
-    background: linear-gradient(135deg, rgba(13, 13, 13, 0.95) 0%, rgba(26, 26, 26, 0.98) 100%);
+    background: linear-gradient(135deg, var(--bg-overlay-a) 0%, var(--bg-overlay-b) 100%);
   }
-} 
+}

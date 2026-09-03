@@ -1,4 +1,7 @@
 // Single global stylesheet, imported once in index.js.
-// Emits the base reset/layout primitives and all shared keyframes.
+// Emits the light/dark token contract, the base reset/layout primitives,
+// and all shared keyframes. `theme` must come first — everything else
+// resolves against the custom properties it declares.
+@use 'theme';
 @use 'base';
 @use 'animations';

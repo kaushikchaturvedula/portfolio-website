@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
+import useTheme from '../../hooks/useTheme';
 import './DynamicBackground.scss';
 
 const DynamicBackground = () => {
   const canvasRef = useRef(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -11,6 +13,17 @@ const DynamicBackground = () => {
     const ctx = canvas.getContext('2d');
     let animationFrameId;
     let particles = [];
+
+    // Canvas can't read CSS tokens, so pull the current theme's values off
+    // <html> once per theme change. Keeps the particle field legible on a
+    // light ground instead of painting near-white dots on near-white paper.
+    const styles = getComputedStyle(document.documentElement);
+    const token = (name, fallback) =>
+      styles.getPropertyValue(name).trim() || fallback;
+    const trailColor = token('--canvas-trail', 'rgba(13, 13, 13, 0.05)');
+    const linkColor = token('--canvas-link', '#38b6ff');
+    const baseHue = parseFloat(token('--canvas-hue', '180'));
+    const lightness = token('--canvas-light', '60%');
 
     // Set canvas size
     const resizeCanvas = () => {
@@ -36,7 +49,7 @@ const DynamicBackground = () => {
         this.vy = (Math.random() - 0.5) * 0.3;
         this.radius = Math.random() * 1.5 + 0.5;
         this.opacity = Math.random() * 0.3 + 0.1;
-        this.color = `hsla(${Math.random() * 60 + 180}, 70%, 60%, ${this.opacity})`;
+        this.color = `hsla(${Math.random() * 60 + baseHue}, 70%, ${lightness}, ${this.opacity})`;
       }
 
       update() {
@@ -65,7 +78,7 @@ const DynamicBackground = () => {
     // Optimized animation loop
     const animate = () => {
       // Clear canvas with slight trail effect
-      ctx.fillStyle = 'rgba(13, 13, 13, 0.05)';
+      ctx.fillStyle = trailColor;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach(particle => {
@@ -87,7 +100,7 @@ const DynamicBackground = () => {
               ctx.beginPath();
               ctx.moveTo(particleA.x, particleA.y);
               ctx.lineTo(particleB.x, particleB.y);
-              ctx.strokeStyle = '#38b6ff';
+              ctx.strokeStyle = linkColor;
               ctx.lineWidth = 0.5;
               ctx.stroke();
               ctx.globalAlpha = 1;
@@ -138,9 +151,10 @@ const DynamicBackground = () => {
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
       cancelAnimationFrame(animationFrameId);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles = [];
     };
-  }, []);
+  }, [theme]);
 
   return (
     <div className="dynamic-background">

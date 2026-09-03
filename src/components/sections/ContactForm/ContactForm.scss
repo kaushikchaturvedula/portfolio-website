@@ -41,14 +41,14 @@
   border-radius: $border-radius-sm;
   color: $text-light;
   font-size: 0.96rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
   transition: $transition-fast;
 
-  svg { color: $primary-color; width: 20px; }
+  svg { color: var(--brand-ink); width: 20px; }
 
   &:hover {
-    border-color: rgba($primary-color, 0.5);
+    border-color: var(--brand-border);
     transform: translateX(5px);
     color: $text-white;
   }
@@ -80,19 +80,21 @@
     width: 100%;
     padding: 0.85rem 1rem;
     border-radius: $border-radius-sm;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    // Inset rather than a literal black wash — on the light ground this
+    // has to read as a recessed *paper* field, not a hole.
+    background: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
     color: $text-white;
     font-family: inherit;
     font-size: 0.98rem;
     transition: $transition-fast;
     resize: vertical;
 
-    &::placeholder { color: rgba(255, 255, 255, 0.35); }
+    &::placeholder { color: var(--placeholder); }
 
     &:focus {
-      border-color: $primary-color;
-      box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+      border-color: var(--brand-ink);
+      box-shadow: 0 0 0 3px var(--brand-ring);
     }
   }
 }
@@ -107,7 +109,7 @@
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 600;
-  color: #06121d;
+  color: var(--ink-on-accent);
   background: linear-gradient(120deg, $primary-color, $success-color);
   transition: $transition-fast;
   @include neonGlow($primary-color);
@@ -121,5 +123,5 @@
 .status-message {
   text-align: center;
   font-size: 0.92rem;
-  color: $success-color;
+  color: var(--success-ink);
 }

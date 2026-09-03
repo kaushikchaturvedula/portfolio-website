@@ -4,8 +4,8 @@
   position: relative;
   z-index: $z-content;
   padding: 3rem 0 2.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid var(--border-faint);
+  background: var(--footer-bg);
 }
 
 .footer-inner {
@@ -26,7 +26,7 @@
     transition: $transition-fast;
 
     &:hover {
-      color: $primary-color;
+      color: var(--brand-ink);
       transform: translateY(-3px);
       filter: drop-shadow(0 0 10px rgba($primary-color, 0.6));
     }

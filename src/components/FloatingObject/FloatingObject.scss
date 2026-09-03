@@ -12,9 +12,9 @@
 // BASE - Simplified and always visible
 .float {
   position: absolute;
-  opacity: 0.7; // Always visible
+  opacity: var(--float-opacity); // Always visible; dimmed on the light ground
   font-size: 1.6rem;
-  color: #38b6ff;
+  // Colour comes from the inline style the component sets per icon.
   filter: drop-shadow(0 0 10px currentColor);
   animation: floatAcross 20s linear infinite;
   
@@ -22,6 +22,14 @@
   &:nth-child(1) { top: 18%; }
   &:nth-child(2) { top: 50%; }
   &:nth-child(3) { top: 78%; }
+}
+
+// `--float-filter` is `none` on the dark ground, and `none` is only valid as
+// the *whole* filter value — `none drop-shadow(...)` is invalid and the browser
+// would drop the glow entirely. So the theme's tone adjustment is composed in
+// only where it resolves to a real filter list.
+html[data-theme='light'] .float {
+  filter: var(--float-filter) drop-shadow(0 0 10px currentColor);
 }
 
 // Size variations
@@ -44,10 +52,10 @@
     opacity: 0;
   }
   10% {
-    opacity: 0.7;
+    opacity: var(--float-opacity);
   }
   90% {
-    opacity: 0.7;
+    opacity: var(--float-opacity);
   }
   100% {
     transform: translateX(calc(100vw + 100px));
@@ -61,10 +69,10 @@
     opacity: 0;
   }
   10% {
-    opacity: 0.7;
+    opacity: var(--float-opacity);
   }
   90% {
-    opacity: 0.7;
+    opacity: var(--float-opacity);
   }
   100% {
     transform: translateX(-100px);
@@ -78,7 +86,7 @@
     opacity: 0;
   }
   10% {
-    opacity: 0.7;
+    opacity: var(--float-opacity);
   }
   25% {
     transform: translateX(25vw) translateY(-40px);
@@ -90,7 +98,7 @@
     transform: translateX(75vw) translateY(-40px);
   }
   90% {
-    opacity: 0.7;
+    opacity: var(--float-opacity);
   }
   100% {
     transform: translateX(calc(100vw + 100px)) translateY(0);
@@ -100,9 +108,10 @@
 
 // Mobile responsiveness
 @media (max-width: 768px) {
+  // Opacity is owned by `--float-opacity` now — a flat override here would
+  // undo the light-theme dimming (and the keyframes would win anyway).
   .float {
     font-size: 1.4rem;
-    opacity: 0.5;
   }
   .small { font-size: 1rem; }
   .medium { font-size: 1.2rem; }

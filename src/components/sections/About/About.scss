@@ -57,10 +57,10 @@
   font-size: 0.8rem;
   font-weight: 500;
   color: $text-light;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
 
-  svg { color: $primary-color; }
+  svg { color: var(--brand-ink); }
 }
 
 .about-text {
@@ -93,7 +93,7 @@
   align-items: center;
   gap: 0.6rem;
 
-  svg { color: $primary-color; }
+  svg { color: var(--brand-ink); }
 }
 
 .education-grid {
@@ -110,7 +110,7 @@
 
   &:hover {
     transform: translateY(-5px);
-    border-color: rgba($primary-color, 0.4);
+    border-color: var(--brand-border);
   }
 
   h4 {
@@ -119,12 +119,12 @@
     margin-bottom: 0.5rem;
   }
 
-  .institution { color: $primary-color; font-weight: 500; }
+  .institution { color: var(--brand-ink); font-weight: 500; }
   .date { color: $text-muted; font-size: 0.9rem; margin: 0.25rem 0 0.5rem; }
   .gpa {
     display: inline-block;
     font-weight: 700;
-    color: $success-color;
+    color: var(--success-ink);
     margin-bottom: 0.5rem;
   }
   .note { color: $text-muted; font-size: 0.95rem; line-height: 1.6; }

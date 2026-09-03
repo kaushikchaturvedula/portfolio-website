@@ -13,10 +13,13 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 3px solid rgba($primary-color, 0.2);
-  border-top-color: $primary-color;
+  border: 3px solid var(--brand-ring);
+  // The arc is the only loading affordance on screen, so it needs the ink:
+  // the raw accent is 2.2:1 on paper and barely separates from its own track.
+  border-top-color: var(--brand-ink);
   animation: pageLoaderSpin 0.9s linear infinite;
-  box-shadow: 0 0 24px rgba($primary-color, 0.4);
+  // Glow softens on the light ground so it does not smear into the paper
+  box-shadow: 0 0 24px color-mix(in srgb, #{$primary-color} var(--tint-glow), transparent);
 }
 
 .page-loader-text {

@@ -5,6 +5,8 @@ import {
   faArrowUpRightFromSquare,
   faCirclePlay,
   faBookOpen,
+  faTrophy,
+  faAward,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { projects } from "../../../data/projects";
@@ -35,7 +37,18 @@ const ProjectsList = () => {
               }}
             >
               <div className="project-visual">
-                {project.featured && (
+                {project.award && (
+                  <span className="award-ribbon">
+                    <FontAwesomeIcon icon={faTrophy} />
+                    <strong>{project.award.rank}</strong>
+                    <span className="award-ribbon-detail">
+                      {project.award.eventShort} · {project.award.participants}
+                    </span>
+                  </span>
+                )}
+                {/* An award outranks "Featured" and occupies the same corner,
+                    so the star pill yields rather than crowding it. */}
+                {project.featured && !project.award && (
                   <span className="featured-badge">
                     <FontAwesomeIcon icon={faStar} /> Featured
                   </span>
@@ -54,6 +67,19 @@ const ProjectsList = () => {
                 {project.tagline && (
                   <p className="project-tagline">{project.tagline}</p>
                 )}
+
+                {project.award && (
+                  <div className="award-credit">
+                    <FontAwesomeIcon icon={faTrophy} className="award-credit-icon" />
+                    <span className="award-credit-text">
+                      <strong>{project.award.title}</strong>
+                      <span className="award-credit-meta">
+                        {project.award.event} · {project.award.participants}
+                      </span>
+                    </span>
+                  </div>
+                )}
+
                 <p className="project-description">{project.description}</p>
 
                 {project.highlights?.length > 0 && (
@@ -75,7 +101,10 @@ const ProjectsList = () => {
                   ))}
                 </div>
 
-                {(project.github || project.demo || project.blog) && (
+                {(project.github ||
+                  project.demo ||
+                  project.blog ||
+                  project.devpost) && (
                   <div className="project-links">
                     {project.github && (
                       <a
@@ -113,6 +142,19 @@ const ProjectsList = () => {
                       >
                         <FontAwesomeIcon icon={faBookOpen} />
                         Blog
+                        <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
+                      </a>
+                    )}
+                    {project.devpost && (
+                      <a
+                        href={project.devpost}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link"
+                        aria-label={`${project.title} — Devpost submission`}
+                      >
+                        <FontAwesomeIcon icon={faAward} />
+                        Devpost
                         <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="link-ext" />
                       </a>
                     )}

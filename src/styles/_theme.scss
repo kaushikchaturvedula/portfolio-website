@@ -1,0 +1,191 @@
+// ── Theme contract ────────────────────────────────────────────
+// Every *neutral* in the design system (text, surface, border, shadow,
+// scrim, grid) is a CSS custom property so it can flip at runtime.
+// The saturated accents stay Sass literals in `_variables.scss` — they
+// read correctly on both grounds and are still needed by `rgba()`.
+//
+// Dark is the default (`:root`); light is opted into by `data-theme="light"`
+// on <html>, which `useTheme` sets (and index.html sets pre-paint).
+//
+// Component styles should never hardcode a white/black/near-black again —
+// reach for a token here instead.
+
+:root {
+  color-scheme: dark;
+
+  // Page ground
+  --page-bg:
+    radial-gradient(1200px 800px at 80% -10%, rgba(56, 182, 255, 0.10), transparent 60%),
+    radial-gradient(1000px 700px at -10% 110%, rgba(0, 86, 179, 0.12), transparent 55%),
+    linear-gradient(135deg, #000000 0%, #11151a 55%, #0d0d0d 100%);
+  --page-ring: #000000; // solid ring punched through the page (timeline dot)
+
+  // Text
+  --text-strong: #ffffff;
+  --text-body: #f0f0f0;
+  --text-muted: #9aa6b2;
+  --text-glow: 0 0 40px rgba(56, 182, 255, 0.3);
+  --ink-on-accent: #06121d; // dark ink laid on a bright accent fill
+
+  // Frosted surfaces
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --surface-raised: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-inset: rgba(0, 0, 0, 0.30);
+  --nav-bg: rgba(8, 10, 14, 0.55);
+  --panel-bg: rgba(8, 10, 14, 0.92);
+  --footer-bg: rgba(0, 0, 0, 0.35);
+  --overlay-bg: rgba(0, 0, 0, 0.70);
+
+  // Borders & lines
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-faint: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --grid-line-soft: rgba(255, 255, 255, 0.04);
+
+  // Shadows
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-deep: 0 24px 60px rgba(0, 0, 0, 0.50);
+
+  // Scrims laid over the (always dark) project artwork
+  --scrim: rgba(8, 10, 14, 0.85);
+  --scrim-side: rgba(8, 10, 14, 0.55);
+
+  // Readable accent inks. `--accent-ink` follows whatever `--accent` the
+  // nearest card sets; the mix percentage is what changes between themes.
+  --accent: #38b6ff; // fallback for elements outside an accent scope
+  --ink-shade: #041420;
+  --accent-ink-mix: 0%;
+  --accent-ink: color-mix(in srgb, var(--accent), var(--ink-shade) var(--accent-ink-mix));
+  --brand-ink: #38b6ff;
+  --success-ink: #4ecdc4;
+  --warning-ink: #ffeaa7;
+  --danger-ink: #ff6b6b;
+
+  // Brand-tinted fills (the old `rgba($primary-color, x)` literals)
+  --brand-fill: rgba(56, 182, 255, 0.10);
+  --brand-fill-strong: rgba(56, 182, 255, 0.20);
+  --brand-border: rgba(56, 182, 255, 0.35);
+  --brand-ring: rgba(56, 182, 255, 0.20);
+
+  // Accent-tint mix amounts, so chips stay legible on either ground
+  --tint-fill: 14%;
+  --tint-fill-strong: 26%;
+  --tint-border: 35%;
+  --tint-glow: 55%;
+
+  // Section-title gradient (must clear contrast on the page ground)
+  --title-from: #38b6ff;
+  --title-to: #4ecdc4;
+
+  // Ambient / decorative
+  --aurora-opacity: 0.28;
+  --float-opacity: 0.7;
+  --float-filter: none;
+  --scrollbar-track: rgba(13, 13, 13, 0.5);
+  --placeholder: rgba(255, 255, 255, 0.35);
+  --selection-bg: rgba(56, 182, 255, 0.32);
+  --selection-fg: #ffffff;
+
+  // Consumed by the DynamicBackground canvas (read via getComputedStyle)
+  --canvas-trail: rgba(13, 13, 13, 0.05);
+  --canvas-link: #38b6ff;
+  --canvas-hue: 180;
+  --canvas-light: 60%;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+
+  // A soft, cool paper rather than stark white — keeps the aurora
+  // personality of the dark theme instead of flattening it.
+  --page-bg:
+    radial-gradient(1200px 800px at 80% -10%, rgba(56, 182, 255, 0.18), transparent 62%),
+    radial-gradient(1000px 700px at -10% 110%, rgba(78, 205, 196, 0.16), transparent 58%),
+    linear-gradient(135deg, #fbfcfe 0%, #eef3f9 55%, #e6edf6 100%);
+  --page-ring: #f7f9fc;
+
+  --text-strong: #0b1a2b;
+  --text-body: #24374d;
+  --text-muted: #5b6b7f;
+  --text-glow: none;
+  --ink-on-accent: #06121d;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(15, 40, 70, 0.12);
+  --surface-raised: rgba(255, 255, 255, 0.62);
+  --surface-hover: rgba(255, 255, 255, 0.92);
+  --surface-inset: rgba(255, 255, 255, 0.85);
+  --nav-bg: rgba(250, 252, 255, 0.72);
+  --panel-bg: rgba(252, 253, 255, 0.97);
+  --footer-bg: rgba(255, 255, 255, 0.55);
+  --overlay-bg: rgba(20, 34, 51, 0.35);
+
+  --border-subtle: rgba(15, 40, 70, 0.14);
+  --border-faint: rgba(15, 40, 70, 0.09);
+  --grid-line: rgba(15, 40, 70, 0.06);
+  --grid-line-soft: rgba(15, 40, 70, 0.05);
+
+  --shadow-glass: 0 8px 30px rgba(16, 42, 73, 0.10);
+  --shadow-lift: 0 18px 42px rgba(16, 42, 73, 0.14);
+  --shadow-deep: 0 22px 52px rgba(16, 42, 73, 0.16);
+
+  // Fade the dark artwork toward the light card body instead of into black
+  --scrim: rgba(248, 250, 253, 0.88);
+  --scrim-side: rgba(248, 250, 253, 0.55);
+
+  // Darken every accent by the same amount when it is used as *text*
+  --ink-shade: #05121d;
+  --accent-ink-mix: 46%;
+  --brand-ink: #0b74c4;
+  // Dark enough to clear AA (4.5:1) as small chip text sitting on its own
+  // tint over a light card — #0d857b only reached 3.6:1 there.
+  --success-ink: #0a6b63;
+  --warning-ink: #8a6206;
+  --danger-ink: #c9364a;
+
+  --brand-fill: rgba(56, 182, 255, 0.14);
+  --brand-fill-strong: rgba(56, 182, 255, 0.24);
+  --brand-border: rgba(11, 116, 196, 0.32);
+  --brand-ring: rgba(11, 116, 196, 0.22);
+
+  --tint-fill: 16%;
+  --tint-fill-strong: 28%;
+  --tint-border: 42%;
+  --tint-glow: 38%;
+
+  --title-from: #0b74c4;
+  --title-to: #0d857b;
+
+  --aurora-opacity: 0.34;
+  --float-opacity: 0.42;
+  --float-filter: saturate(1.2) brightness(0.72);
+  --scrollbar-track: rgba(15, 40, 70, 0.07);
+  --placeholder: rgba(15, 40, 70, 0.38);
+  --selection-bg: rgba(56, 182, 255, 0.28);
+  --selection-fg: #08243a;
+
+  --canvas-trail: rgba(244, 248, 252, 0.06);
+  --canvas-link: #1183cf;
+  --canvas-hue: 200;
+  --canvas-light: 42%;
+}
+
+// The hero terminal is a *terminal*: it stays dark in both themes on
+// purpose, so it needs its own pinned token scope rather than inheriting
+// the light palette and turning into a washed-out rectangle.
+.hero-console {
+  --text-strong: #ffffff;
+  --text-body: #e8eef5;
+  --text-muted: #93a2b3;
+  --glass-bg: rgba(12, 17, 24, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --surface-raised: rgba(255, 255, 255, 0.05);
+  --border-faint: rgba(255, 255, 255, 0.08);
+  --brand-ink: #38b6ff;
+  --success-ink: #4ecdc4;
+  --brand-fill: rgba(56, 182, 255, 0.12);
+  --brand-border: rgba(56, 182, 255, 0.40);
+}

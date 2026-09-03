@@ -19,7 +19,8 @@
   font-size: clamp(5rem, 18vw, 11rem);
   font-weight: 800;
   line-height: 1;
-  @include gradientText($primary-color, $accent-color);
+  // Raw neon on a light ground is invisible — use the themed title ramp
+  @include gradientText(var(--title-from), var(--danger-ink));
 }
 
 .notfound-title {

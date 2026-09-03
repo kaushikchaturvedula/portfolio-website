@@ -1,13 +1,26 @@
 @use 'sass:color';
 @use 'variables' as *;
 
-// Frosted-glass surface
+// Frosted-glass surface. The `$opacity` argument is kept for call-site
+// compatibility but the fill now comes from the theme contract, so glass
+// reads as translucent white on dark and translucent paper on light.
 @mixin glassEffect($opacity: 0.06) {
-  background: rgba(255, 255, 255, $opacity);
+  background: var(--glass-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+// Re-derive the readable accent ink wherever a new `--accent` is scoped.
+//
+// Custom properties are substituted at COMPUTED-VALUE TIME on the element that
+// declares them — not lazily at the point of use. So `--accent-ink` declared on
+// :root bakes in :root's `--accent` and keeps it forever, no matter what a card
+// sets further down. Every element that introduces its own `--accent` must
+// therefore re-declare the ink alongside it.
+@mixin accentScope {
+  --accent-ink: color-mix(in srgb, var(--accent), var(--ink-shade) var(--accent-ink-mix));
 }
 
 // Layered neon glow in any accent color

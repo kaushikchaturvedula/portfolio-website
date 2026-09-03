@@ -22,11 +22,11 @@ import VoiceReceptionistArt from "../assets/images/ai_voice_receptionist.svg";
 import PixelRagArt from "../assets/images/pixelrag.svg";
 import VoxaCareArt from "../assets/images/voxacare.svg";
 import PricingGraphRagArt from "../assets/images/pricing_graph_rag.svg";
+import { forgeAward } from "./awards";
 
 export const projects = [
   {
-    title: "FORGE: Multimodal Voice Copilot",
-    tagline: "Real-time assistant for industrial technicians",
+    title: "FORGE — Realtime Multimodal Voice Copilot for Industrial Technicians",
     description:
       "A real-time multimodal voice copilot for industrial technicians built on Qwen-Omni-Realtime: proactive threshold alerting, an async diagnostic agent, and autonomous workflow chaining, all gated by LOTO/PPE safety checks. Ships a live Three.js 3D view and is deployed on Alibaba Cloud ECS behind Caddy TLS with 190+ tests.",
     technologies: [
@@ -41,9 +41,11 @@ export const projects = [
     logo: ForgeArt,
     icon: faHelmetSafety,
     accent: "#f59e0b",
+    award: forgeAward,
     github: "https://github.com/kaushikchaturvedula/FORGE",
     demo: "https://youtu.be/ifMU-fvNbVk",
     blog: "https://medium.com/@kaushikchaturvedula/building-forge-a-voice-co-pilot-that-sees-the-machine-9a702b4c2147",
+    devpost: forgeAward.devpost,
     featured: true,
   },
   {

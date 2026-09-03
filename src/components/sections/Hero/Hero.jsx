@@ -1,9 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEnvelope, faArrowRight, faMicrochip } from "@fortawesome/free-solid-svg-icons";
+import {
+  faEnvelope,
+  faArrowRight,
+  faMicrochip,
+  faTrophy,
+  faArrowUpRightFromSquare,
+} from "@fortawesome/free-solid-svg-icons";
 import { faLinkedinIn, faGithub } from "@fortawesome/free-brands-svg-icons";
 import { profile } from "../../../data/profile";
+import { forgeAward } from "../../../data/awards";
 import usePrefersReducedMotion from "../../../hooks/usePrefersReducedMotion";
 import "./Hero.scss";
 
@@ -44,10 +51,27 @@ const Hero = () => {
 
       <div className="hero-inner">
         <div className="hero-content">
-          <span className="hero-badge">
-            <FontAwesomeIcon icon={faMicrochip} />
-            AI &amp; Machine Learning Engineer
-          </span>
+          <div className="hero-badges">
+            <span className="hero-badge">
+              <FontAwesomeIcon icon={faMicrochip} />
+              AI &amp; Machine Learning Engineer
+            </span>
+
+            <a
+              className="hero-badge hero-badge-award"
+              href={forgeAward.devpost}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${forgeAward.title} — ${forgeAward.event}`}
+            >
+              <FontAwesomeIcon icon={faTrophy} />
+              {forgeAward.rank} · {forgeAward.eventShort} · {forgeAward.participants}
+              <FontAwesomeIcon
+                icon={faArrowUpRightFromSquare}
+                className="hero-badge-ext"
+              />
+            </a>
+          </div>
 
           <h1 className="hero-name">{fullName}</h1>
 

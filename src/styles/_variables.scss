@@ -16,9 +16,13 @@ $background-dark: #0d0d0d;
 $background-darker: #000000;
 $background-light: #181c20;
 
-$text-light: #f0f0f0;
-$text-muted: #9aa6b2;
-$text-white: #ffffff;
+// Text tokens resolve to the theme contract in `_theme.scss`, so every
+// existing `color: $text-white` call site becomes theme-aware for free.
+// They are colors-as-var() and therefore cannot be passed to `rgba()` —
+// use the `--brand-*` / `--*-ink` tokens when you need a tinted neutral.
+$text-light: var(--text-body);
+$text-muted: var(--text-muted);
+$text-white: var(--text-strong);
 
 $border-radius: 16px;
 $border-radius-sm: 10px;

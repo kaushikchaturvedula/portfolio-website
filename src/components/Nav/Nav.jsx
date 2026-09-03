@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRocket, faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { faLinkedinIn, faGithub } from "@fortawesome/free-brands-svg-icons";
 import { profile } from "../../data/profile";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 import "./Nav.scss";
 
 const NAV_LINKS = [
@@ -51,6 +52,10 @@ const Nav = () => {
           <span>{profile.firstName}</span>
         </Link>
 
+        {/* Mobile copy: lives outside the collapsible panel so the switch
+            stays reachable while the menu is closed. */}
+        <ThemeToggle className="theme-toggle-mobile" />
+
         <button
           className="mobile-menu-toggle"
           onClick={toggleMenu}
@@ -77,6 +82,8 @@ const Nav = () => {
               </li>
             ))}
           </ul>
+
+          <ThemeToggle className="theme-toggle-desktop" />
 
           <div className="nav-socials">
             <a
