@@ -1,22 +1,22 @@
 {
   "files": {
-    "main.css": "/portfolio-website/static/css/main.e5520578.css",
-    "main.js": "/portfolio-website/static/js/main.664c910b.js",
-    "static/css/221.a0294e30.chunk.css": "/portfolio-website/static/css/221.a0294e30.chunk.css",
-    "static/js/221.1874d02b.chunk.js": "/portfolio-website/static/js/221.1874d02b.chunk.js",
-    "static/css/123.56b872fe.chunk.css": "/portfolio-website/static/css/123.56b872fe.chunk.css",
-    "static/js/123.b3b6a17e.chunk.js": "/portfolio-website/static/js/123.b3b6a17e.chunk.js",
-    "static/css/320.e2bdb8a7.chunk.css": "/portfolio-website/static/css/320.e2bdb8a7.chunk.css",
-    "static/js/320.81d93c67.chunk.js": "/portfolio-website/static/js/320.81d93c67.chunk.js",
-    "static/css/705.7a4bed33.chunk.css": "/portfolio-website/static/css/705.7a4bed33.chunk.css",
-    "static/js/705.c722a48a.chunk.js": "/portfolio-website/static/js/705.c722a48a.chunk.js",
-    "static/css/866.969da540.chunk.css": "/portfolio-website/static/css/866.969da540.chunk.css",
-    "static/js/866.18c87f2d.chunk.js": "/portfolio-website/static/js/866.18c87f2d.chunk.js",
-    "static/css/4.4c5c3614.chunk.css": "/portfolio-website/static/css/4.4c5c3614.chunk.css",
-    "static/js/4.f2658513.chunk.js": "/portfolio-website/static/js/4.f2658513.chunk.js",
-    "static/css/91.f3ce7efb.chunk.css": "/portfolio-website/static/css/91.f3ce7efb.chunk.css",
-    "static/js/91.3ccd7ee1.chunk.js": "/portfolio-website/static/js/91.3ccd7ee1.chunk.js",
-    "static/js/685.4208ca72.chunk.js": "/portfolio-website/static/js/685.4208ca72.chunk.js",
+    "main.css": "/portfolio-website/static/css/main.a7d00f37.css",
+    "main.js": "/portfolio-website/static/js/main.f05fae95.js",
+    "static/css/221.f10a76b3.chunk.css": "/portfolio-website/static/css/221.f10a76b3.chunk.css",
+    "static/js/221.622400ac.chunk.js": "/portfolio-website/static/js/221.622400ac.chunk.js",
+    "static/css/123.ba91097a.chunk.css": "/portfolio-website/static/css/123.ba91097a.chunk.css",
+    "static/js/123.01dff53e.chunk.js": "/portfolio-website/static/js/123.01dff53e.chunk.js",
+    "static/css/320.c380a737.chunk.css": "/portfolio-website/static/css/320.c380a737.chunk.css",
+    "static/js/320.473639e8.chunk.js": "/portfolio-website/static/js/320.473639e8.chunk.js",
+    "static/css/705.60176ae5.chunk.css": "/portfolio-website/static/css/705.60176ae5.chunk.css",
+    "static/js/705.d00984d4.chunk.js": "/portfolio-website/static/js/705.d00984d4.chunk.js",
+    "static/css/866.67d5d40a.chunk.css": "/portfolio-website/static/css/866.67d5d40a.chunk.css",
+    "static/js/866.14f962b1.chunk.js": "/portfolio-website/static/js/866.14f962b1.chunk.js",
+    "static/css/4.98f0892d.chunk.css": "/portfolio-website/static/css/4.98f0892d.chunk.css",
+    "static/js/4.ac0bcd69.chunk.js": "/portfolio-website/static/js/4.ac0bcd69.chunk.js",
+    "static/css/91.e313110a.chunk.css": "/portfolio-website/static/css/91.e313110a.chunk.css",
+    "static/js/91.1850011c.chunk.js": "/portfolio-website/static/js/91.1850011c.chunk.js",
+    "static/js/685.c2cf2b13.chunk.js": "/portfolio-website/static/js/685.c2cf2b13.chunk.js",
     "static/media/cancer_classification.png": "/portfolio-website/static/media/cancer_classification.b90f965819f5297f66fa.png",
     "static/media/uav_assistant.png": "/portfolio-website/static/media/uav_assistant.7fa78ea1bdc8aab5156b.png",
     "static/media/planpulse.png": "/portfolio-website/static/media/planpulse.2845e792515401e4a90b.png",
@@ -33,7 +33,7 @@
     "index.html": "/portfolio-website/index.html"
   },
   "entrypoints": [
-    "static/css/main.e5520578.css",
-    "static/js/main.664c910b.js"
+    "static/css/main.a7d00f37.css",
+    "static/js/main.f05fae95.js"
   ]
 }
