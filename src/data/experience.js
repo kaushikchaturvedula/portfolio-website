@@ -7,11 +7,13 @@ import freechargeLogo from "../assets/images/freecharge.png";
 import ravginsLogo from "../assets/images/ravgins.webp";
 import mieLogo from "../assets/images/MIE_logo.webp";
 import vistexLogo from "../assets/images/vistex_logo.jpeg";
+import amazonLogo from "../assets/images/amazon.png";
 
 export const experience = [
   {
     title: "Software Engineer",
     company: "Amazon",
+    logo: amazonLogo,
     date: "November 2026 – Present",
     location: "Seattle, Washington, United States · On-site",
     type: "Full-time",
