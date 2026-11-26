@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
 } from "react";
@@ -45,7 +46,9 @@ export const ThemeProvider = ({ children }) => {
   const [theme, setThemeState] = useState(readInitialTheme);
 
   // Reflect the active theme onto <html> and the mobile browser chrome.
-  useEffect(() => {
+  // Layout effect so <html> flips before any descendant's passive effect
+  // (e.g. DynamicBackground) reads the theme's CSS tokens off it.
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
