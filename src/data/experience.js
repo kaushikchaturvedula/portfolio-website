@@ -11,7 +11,7 @@ import amazonLogo from "../assets/images/amazon.png";
 
 export const experience = [
   {
-    title: "Software Engineer",
+    title: "Software Development Engineer",
     company: "Amazon",
     logo: amazonLogo,
     date: "November 2026 – Present",
