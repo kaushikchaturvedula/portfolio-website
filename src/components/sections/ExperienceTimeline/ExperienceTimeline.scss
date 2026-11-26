@@ -85,6 +85,12 @@
     height: 100%;
     object-fit: cover;
   }
+
+  // No logo image: a briefcase on the same white plate (light-theme brand ink reads on white)
+  .timeline-logo-fallback {
+    font-size: 1.6rem;
+    color: #0b74c4;
+  }
 }
 
 .timeline-head {
@@ -134,6 +140,15 @@
   color: $text-muted;
   font-size: 0.88rem;
   margin: 0.15rem 0 0.85rem;
+}
+
+.timeline-summary {
+  color: $text-light;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin-bottom: 0.85rem;
+
+  &:last-child { margin-bottom: 0; }
 }
 
 .timeline-contributions {

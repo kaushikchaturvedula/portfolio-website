@@ -3,8 +3,6 @@
 // `featured: true` projects are shown first as large, highlighted cards.
 // Links: `github` (code) plus optional `demo` and `blog`.
 import {
-  faDiagramProject,
-  faStethoscope,
   faNetworkWired,
   faHeadset,
   faHelmetSafety,
@@ -15,11 +13,9 @@ import {
 import PlanPulseLogo from "../assets/images/planpulse.png";
 import SwiftNetLogo from "../assets/images/swiftnet.png";
 import UavAssistantLogo from "../assets/images/uav_assistant.png";
-import CancerClassificationLogo from "../assets/images/cancer_classification.png";
 import ForgeArt from "../assets/images/forge.svg";
 import VoiceReceptionistArt from "../assets/images/ai_voice_receptionist.svg";
 import VoxaCareArt from "../assets/images/voxacare.svg";
-import PricingGraphRagArt from "../assets/images/pricing_graph_rag.svg";
 import { forgeAward } from "./awards";
 
 export const projects = [
@@ -114,37 +110,6 @@ export const projects = [
     icon: faPlaneUp,
     accent: "#38ef7d",
     github: "https://github.com/kaushikchaturvedula/UAVLogViewer",
-  },
-  {
-    title: "Pricing Program Graph RAG",
-    tagline: "Plain-English questions over a pricing knowledge graph",
-    description:
-      "A local Graph-RAG app over a synthetic pricing, program, and rebate knowledge graph (73 nodes / 115 edges in an embedded Kùzu database, no server required). Questions asked in plain English are translated to read-only Cypher by an LLM prompted with the graph schema, canonical entity names, and curated examples; a guard rejects any non-read query before execution. Matched rows are resolved back into a connected subgraph and rendered interactively alongside a short natural-language answer, so every result is explainable.",
-    technologies: [
-      "Kùzu",
-      "Cypher",
-      "GPT-4o",
-      "Graph RAG",
-      "Streamlit",
-      "pyvis",
-      "Python",
-    ],
-    highlights: ["NL to Cypher", "Read-Only Query Guard", "Explainable Subgraph"],
-    logo: PricingGraphRagArt,
-    icon: faDiagramProject,
-    accent: "#a78bfa",
-    github: "https://github.com/kaushikchaturvedula/pricing-program-graph-rag",
-  },
-  {
-    title: "Cancer Classification using CNN",
-    tagline: "Deep learning for medical imaging",
-    description:
-      "DenseNet-based U-Net architectures for cancer image classification, achieving improved diagnostic accuracy and interpretability on medical imaging datasets.",
-    technologies: ["PyTorch", "DenseNet", "U-Net", "CNN", "Medical Imaging"],
-    highlights: ["Medical AI", "Diagnostic Accuracy", "U-Net Architecture"],
-    logo: CancerClassificationLogo,
-    icon: faStethoscope,
-    accent: "#ff6b6b",
   },
   {
     title: "PlanPulse: Cloud-Native Tasks",

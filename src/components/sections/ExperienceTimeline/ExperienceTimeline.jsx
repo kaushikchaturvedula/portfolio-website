@@ -32,7 +32,15 @@ const ExperienceTimeline = () => {
 
               <div className="timeline-card">
                 <div className="timeline-logo">
-                  <img src={exp.logo} alt={`${exp.company} logo`} loading="lazy" />
+                  {exp.logo ? (
+                    <img src={exp.logo} alt={`${exp.company} logo`} loading="lazy" />
+                  ) : (
+                    <FontAwesomeIcon
+                      icon={faBriefcase}
+                      className="timeline-logo-fallback"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
 
                 <div className="timeline-body">
@@ -54,6 +62,8 @@ const ExperienceTimeline = () => {
                     {exp.date}
                     {exp.location ? <span> &middot; {exp.location}</span> : null}
                   </p>
+
+                  {exp.summary && <p className="timeline-summary">{exp.summary}</p>}
 
                   {exp.contributions?.length > 0 && (
                     <ul className="timeline-contributions">
